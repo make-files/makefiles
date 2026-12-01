@@ -43,7 +43,11 @@ precommit:: kahlan
 
 # ci --- Perform tasks that should be run as part of continuous integration.
 .PHONY: ci
+ifeq ($(CI_COVERAGE),true)
 ci:: artifacts/coverage/kahlan/clover.xml
+else
+ci:: kahlan
+endif
 
 ################################################################################
 

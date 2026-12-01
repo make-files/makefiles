@@ -31,7 +31,11 @@ precommit:: jest
 
 # ci --- Perform tasks that should be run as part of continuous integration.
 .PHONY: ci
+ifeq ($(CI_COVERAGE),true)
 ci:: jest-coverage-lcov
+else
+ci:: _jest-ci
+endif
 
 ################################################################################
 
@@ -39,6 +43,10 @@ ci:: jest-coverage-lcov
 .PHONY: jest
 jest: $(JS_JEST_REQ) $(_JS_JEST_REQ)
 	$(JS_EXEC) jest $(_JS_JEST_ARGS)
+
+.PHONY: _jest-ci
+_jest-ci: $(JS_JEST_REQ) $(_JS_JEST_REQ)
+	$(JS_EXEC) jest $(_JS_JEST_ARGS) --ci
 
 # jest-coverage --- Produces a Jest HTML coverage report.
 .PHONY: jest-coverage

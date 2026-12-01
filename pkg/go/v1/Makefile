@@ -182,9 +182,13 @@ GO_ARCHIVE_SUMS ?= $(addsuffix .sha256,$(GO_ARCHIVES))
 # are not deleted after a successful test.
 .SECONDARY: $(GO_TEST_REQ)
 
-# test --- Executes all go tests in this module.
+# test --- Executes all tests.
 .PHONY: test
-test:: $$(GENERATED_FILES) $(GO_TEST_REQ)
+test:: go-test
+
+# go-test --- Executes all go tests in this module.
+.PHONY: go-test
+go-test: $$(GENERATED_FILES) $(GO_TEST_REQ)
 	go test $(GO_TEST_ARGS) ./...
 
 # test-until-failure --- Execute all go tests in this module until they fail.
@@ -224,10 +228,17 @@ precommit:: debug release test
 	$(if $(_GO_FIX_SUPPORTS_DIFF),go fix ./...)
 	go fmt ./...
 
-# ci --- Builds all binaries and a machine-readable coverage report. Stacks with
-# the "ci" target from the common makefile.
+ifeq ($(CI_COVERAGE),true)
+_GO_CI_TEST_TARGET := artifacts/coverage/cover.out
+else
+_GO_CI_TEST_TARGET := go-test
+endif
+
+# ci --- Builds all binaries and runs the tests, with a machine-readable
+# coverage report unless CI_COVERAGE disables it. Stacks with the "ci" target
+# from the common makefile.
 .PHONY: ci
-ci:: debug release artifacts/coverage/cover.out
+ci:: debug release $(_GO_CI_TEST_TARGET)
 	$(if $(_GO_FIX_SUPPORTS_DIFF),go fix -diff ./...)
 
 # _clean --- Clears the Go test cache. Invoked by the "clean" target from the
