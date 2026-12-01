@@ -78,12 +78,6 @@ GO_BUILD_BEFORE_TEST ?=
 # GO_RACE_DETECTION enables race detection in tests and debug builds.
 GO_RACE_DETECTION ?= true
 
-# GO_CI_COVERAGE determines whether the "ci" target produces a coverage report.
-#
-# If it is not "true", "ci" runs the tests without collecting coverage. A
-# project's makefile must set it before including this one.
-GO_CI_COVERAGE ?= true
-
 # _GO_FIX_SUPPORTS_DIFF is non-empty if the installed "go" command's "fix"
 # subcommand supports the "-diff" flag. This flag was introduced by the Go
 # 1.26 rewrite of "go fix" into an analysis-based modernizer; older "go fix"
@@ -230,14 +224,14 @@ precommit:: debug release test
 	$(if $(_GO_FIX_SUPPORTS_DIFF),go fix ./...)
 	go fmt ./...
 
-ifeq ($(GO_CI_COVERAGE),true)
+ifeq ($(CI_COVERAGE),true)
 _GO_CI_TEST_TARGET := artifacts/coverage/cover.out
 else
 _GO_CI_TEST_TARGET := _go-ci-test
 endif
 
 # ci --- Builds all binaries and runs the tests, with a machine-readable
-# coverage report unless GO_CI_COVERAGE disables it. Stacks with the "ci" target
+# coverage report unless CI_COVERAGE disables it. Stacks with the "ci" target
 # from the common makefile.
 .PHONY: ci
 ci:: debug release $(_GO_CI_TEST_TARGET)

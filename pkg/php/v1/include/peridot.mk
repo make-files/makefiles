@@ -39,7 +39,11 @@ precommit:: peridot
 
 # ci --- Perform tasks that should be run as part of continuous integration.
 .PHONY: ci
+ifeq ($(CI_COVERAGE),true)
 ci:: artifacts/coverage/peridot/clover.xml
+else
+ci:: peridot
+endif
 
 ################################################################################
 

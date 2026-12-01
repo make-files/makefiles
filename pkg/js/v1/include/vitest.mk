@@ -46,7 +46,11 @@ precommit:: vitest
 # ci --- Perform tasks that should be run as part of continuous integration.
 .PHONY: ci
 ci:: JS_VITEST_FORBID_ONLY ?= true
+ifeq ($(CI_COVERAGE),true)
 ci:: vitest-coverage-lcov
+else
+ci:: vitest
+endif
 
 ################################################################################
 

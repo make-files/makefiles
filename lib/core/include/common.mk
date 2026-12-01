@@ -153,6 +153,14 @@ endif
 # run in the CI environment.
 CI_RUN_BENCHMARKS ?= true
 
+# CI_COVERAGE is a boolean that determines whether coverage reports are produced
+# in the CI environment.
+#
+# If it is not "true", the "ci" target runs the tests without collecting
+# coverage. A project's makefile must set it before including any language
+# makefile.
+CI_COVERAGE ?= true
+
 # Include any Makefiles that are provided by the currently installed libraries.
 include $(MF_ROOT)/lib/core/include/lib.mk
 

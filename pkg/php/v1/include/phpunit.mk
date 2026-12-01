@@ -44,7 +44,11 @@ precommit:: phpunit
 
 # ci --- Perform tasks that should be run as part of continuous integration.
 .PHONY: ci
+ifeq ($(CI_COVERAGE),true)
 ci:: artifacts/coverage/phpunit/clover.xml
+else
+ci:: phpunit
+endif
 
 ################################################################################
 
