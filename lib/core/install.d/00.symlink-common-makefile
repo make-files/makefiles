@@ -2,4 +2,8 @@
 set -euo pipefail
 source "$MF_PROJECT_ROOT/.makefiles/lib/core/include/common.bash"
 
-ln -s "$MF_ROOT/lib/core/include/common.mk" "$MF_ROOT/Makefile"
+# The link's target is relative to the directory that holds the link, so the
+# link stays inside the project. It keeps working when the project is moved or
+# copied, and tools that reject links to paths outside the project accept it,
+# such as the upload that "terraform plan" makes to HCP Terraform.
+ln -s "lib/core/include/common.mk" "$MF_ROOT/Makefile"
