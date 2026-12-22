@@ -14,7 +14,11 @@ if [[ ! -f "$file" ]]; then
     echo "{}" > "$file"
 fi
 
-# # Ensure the file is ignored by this project's .gitignore file.
-if ! git check-ignore --verbose "$file" | grep --quiet '^.gitignore:'; then
+# Ensure the file is ignored by this project's .gitignore file.
+#
+# The user's global ignore file (core.excludesFile) is disabled for this check.
+# If it ignores the whole .vscode directory, Git reports that pattern and never
+# looks at the project's .gitignore file, so the check would fail on every run.
+if ! git -c core.excludesFile=/dev/null check-ignore --verbose "$file" | grep --quiet '^\.gitignore:'; then
     echo "$file" >> .gitignore
 fi
